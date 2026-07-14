@@ -1,0 +1,99 @@
+<!html>
+<head>
+    <link href="css/style.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="Logo">
+        <a href="index.html">
+            <img src="img/logo.png" alt="LOGO MASJID AL-KASYI'IN">
+        </a>
+    </div>
+
+    <div id="Slider" class="fardu-ain-bg">
+        <div class="slider-content">
+            <div id="prog-slide-1" class="slide active">
+                <h1>Kelas Fardu Ain Muslimat<br>Sesi Pengajian Wanita</h1>
+                <p>Suasana sesi pembelajaran intensif ilmu fardu ain khusus buat kaum wanita dan muslimat kariah Desa Petaling bagi memantapkan teori amalan ibadah harian.</p>
+            </div>
+            <div id="prog-slide-2" class="slide">
+                <h1>Bimbingan Kitab Fiqh & Tauhid</h1>
+                <p>Para jemaah muslimat tekun mendengar kuliah serta kupasan kitab asas yang disampaikan oleh ustazah jemputan bertauliah pada setiap hujung minggu.</p>
+            </div>
+            <div id="prog-slide-3" class="slide">
+                <h1>Sesi Soal Jawab Agama</h1>
+                <p>Ruang interaktif disediakan di akhir kelas bagi memberi peluang kepada para peserta untuk bertanyakan soalan berkaitan hukum-hakam secara langsung.</p>
+            </div>
+            
+            <div class="dots">
+                <span class="dot active" onclick="tukarSlideProgram(1)"></span>
+                <span class="dot" onclick="tukarSlideProgram(2)"></span>
+                <span class="dot" onclick="tukarSlideProgram(3)"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="Text">
+        <h1>Tarikh: 12 Julai 2026</h1>
+        <h2>Penceramah: Ustazah Fadillah</h2>
+        <p>Program bimbingan berterusan khusus untuk wanita merangkumi pengajian asas fiqh wanita, tauhid, dan tasawuf bagi menyuntik keyakinan dalam ibadah seharian.</p>
+    </div>
+
+    <div id="Banner">
+        <h2>Sosial Media Masjid</h2>
+        <div class="social-icons">
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93 .502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.03 2.61-.01 3.91-.02.08 1.53.63 3.03 1.6 4.21.92 1.07 2.21 1.76 3.57 2.02v3.74c-1.17-.11-2.32-.54-3.32-1.18-.55-.36-1.05-.8-1.48-1.32v6.2c.04 2.12-.66 4.28-2.16 5.8-1.6 1.66-3.95 2.54-6.24 2.38-2.54-.15-4.96-1.55-6.21-3.8-1.36-2.39-1.38-5.46-.04-7.87 1.25-2.29 3.66-3.76 6.27-3.93v3.75c-1.19.16-2.33.87-2.9 1.94-.66 1.18-.62 2.73.1 3.86.73 1.1 2.05 1.72 3.38 1.57 1.4-.11 2.58-1.25 2.84-2.64.05-.28.07-.57.07-.86V0h.01z"/></svg>
+            </a>
+        </div>
+        <p class="copyright">© 2026 Masjid Al-Kasyi'in. All Rights Reserved.</p>
+    </div>
+
+    <script>
+    function tukarSlideProgram(n) {
+        var s1 = document.getElementById('prog-slide-1');
+        var s2 = document.getElementById('prog-slide-2');
+        var s3 = document.getElementById('prog-slide-3');
+        var d = document.getElementsByClassName('dot');
+        var slider = document.getElementById('Slider');
+
+        
+        var gambar1 = "img/farduain1.jpg"; 
+        var gambar2 = "img/farduain2.jpg";
+        var gambar3 = "img/farduain3.jpg";
+
+        
+        s1.classList.remove('active'); s1.style.display = 'none';
+        s2.classList.remove('active'); s2.style.display = 'none';
+        s3.classList.remove('active'); s3.style.display = 'none';
+        for (var i = 0; i < d.length; i++) { d[i].classList.remove('active'); }
+
+        
+        if (n === 1) {
+            s1.classList.add('active'); s1.style.display = 'block';
+            d[0].classList.add('active');
+            slider.style.backgroundImage = "url('" + gambar1 + "')";
+        } else if (n === 2) {
+            s2.classList.add('active'); s2.style.display = 'block';
+            d[1].classList.add('active');
+            slider.style.backgroundImage = "url('" + gambar2 + "')";
+        } else if (n === 3) {
+            s3.classList.add('active'); s3.style.display = 'block';
+            d[2].classList.add('active');
+            slider.style.backgroundImage = "url('" + gambar3 + "')";
+        }
+    }
+
+   
+    window.onload = function() {
+        tukarSlideProgram(1);
+    };
+</script>
+</body>
+</html>
